@@ -63,6 +63,15 @@ test('curated picks prefer relevant, distinct gifts and avoid recognized dislike
   assert.notDeepEqual(curatedPicks(input, () => 0), picks);
 });
 
+test('curated picks stay relevant for a single interest and recognize records as music', () => {
+  const coffeeOnly = curatedPicks({ ...input, likes: 'coffee', budget: 1500 }, () => .99);
+  assert.ok(coffeeOnly.every(({ name, why }) => /coffee/i.test(`${name} ${why}`)));
+  // The form placeholder example: "Good coffee and old records".
+  const placeholder = curatedPicks({ ...input, likes: 'Good coffee and old records', budget: 1500 }, () => .99);
+  assert.ok(placeholder.every(({ name }) => !/lint brush|tote|sleep mask/i.test(name)));
+  assert.match(placeholder[1].why, /song|music|concert/i);
+});
+
 test('both currencies get usable fallback bands below even very small budgets', () => {
   for (const currency of ['INR', 'USD']) {
     for (const budget of [1, 20.25, 1000, 1_000_000]) {

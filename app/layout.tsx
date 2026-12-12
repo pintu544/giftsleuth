@@ -4,7 +4,9 @@ import './globals.css';
 
 const title = 'GiftSleuth — Christmas gift ideas';
 const description = 'Find three thoughtful Christmas gift ideas based on what they love and what you can spend.';
-const image = process.env.URL ? new URL('/og.png', process.env.URL).href : '/og.png';
+// Social crawlers need an absolute URL; without a build-time URL (e.g. the
+// Vercel mirror) fall back to the canonical Azure host instead of a relative path.
+const image = new URL('/og.png', process.env.URL || 'https://giftsleuth-pintu.azurewebsites.net').href;
 
 export const metadata: Metadata = {
   title,

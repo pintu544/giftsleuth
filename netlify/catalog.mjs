@@ -12,7 +12,7 @@ const pools = [
     ['Page holder ring', 'Keeps a paperback open with one hand for more comfortable reading.', 'Choose a comfortable thumb opening.', [180, 550], [6, 15]],
     ['Fabric book sleeve', 'Protects the books they take along on a commute or holiday.', 'Check it fits the size they read most.', [250, 750], [8, 20]],
   ]],
-  [/\b(music|vinyl|audio|guitar|piano|singing|concert\w*)\b/i, [
+  [/\b(music|vinyl|records?|audio|guitar|piano|singing|concert\w*)\b/i, [
     ['Pocket rhythm shaker', 'Gives them an easy way to play along with a favorite song.', 'Skip it if they prefer listening to playing.', [220, 650], [6, 16]],
     ['Music manuscript notebook', 'Gives song ideas and melodies a dedicated place to land.', 'Best if they write music by hand.', [180, 550], [5, 14]],
     ['Reusable concert earplugs', 'Makes loud shows more comfortable for someone who loves live music.', 'Check fit and the stated noise reduction.', [550, 1500], [13, 32]],
@@ -106,9 +106,10 @@ function randomize(entries, random) {
 export function curatedPicks({ likes, dislikes, budget, currency }, random = Math.random) {
   const matched = pools.filter(([category]) => category.test(likes) && !category.test(dislikes))
     .map(([, entries]) => randomize(entries, random));
-  const byInterest = [0, 1].flatMap((index) => matched.map((entries) => entries[index]));
-  const options = [...byInterest, ...randomize(everyday, random), ...matched.map((entries) => entries[2]),
-    ...randomize(handmade, random)];
+  // Round-robin across matched interests first, so a single interest still
+  // yields three relevant picks before generic everyday items fill in.
+  const byInterest = [0, 1, 2].flatMap((index) => matched.map((entries) => entries[index]));
+  const options = [...byInterest, ...randomize(everyday, random), ...randomize(handmade, random)];
   const available = options.filter(([name, why, , inr, usd]) => {
     const [min] = currency === 'INR' ? inr : usd;
     return min <= budget && !overlapsDislikes(`${name} ${why}`, dislikes);
