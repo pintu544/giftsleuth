@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#143a2e"/>
+  <path d="M38 38h1124v554H38zM49 49h1102v532H49z" fill="none" stroke="#e7c889" stroke-width="1.5"/>
+  <g fill="#faf2df" font-family="Georgia, serif">
+    <text x="98" y="177" font-size="33">GiftSleuth</text>
+    <text x="92" y="305" font-size="84">Find their</text>
+    <text x="92" y="403" fill="#efd192" font-style="italic" font-size="84">Christmas gift.</text>
+  </g>
+  <text x="98" y="478" fill="#faf2df" font-family="Arial, sans-serif" font-size="24">Three thoughtful ideas, within your budget.</text>
+  <g transform="translate(738 155)">
+    <path d="M17 130 165 60l178 38-144 78Z" fill="#e98669"/>
+    <path d="M28 138l171 38v160L28 288z" fill="#bb4f3e"/>
+    <path d="M199 176l132-70v151l-132 79z" fill="#99392d"/>
+    <path d="M154 62l31 6-142 76v148l-23-7V134zm-88 44 172 39v167l27-16V130L94 93z" fill="#edc981"/>
+    <path d="M172 83c-71-1-75-54-46-46 19 4 37 23 46 46Zm0 0c2-34 19-61 36-65 27-7 33 39-36 65Z" fill="#edc981" stroke="#a56c49" stroke-width="3"/>
+    <path d="M172 83q-7 27-32 36m32-36q25 17 49 12" fill="none" stroke="#edc981" stroke-width="5"/>
+    <path d="M52 22v32M36 38h32m226 9v32m-16-16h32M350 172v24m-12-12h24" stroke="#edc981" stroke-width="2"/>
+  </g>
+</svg>
