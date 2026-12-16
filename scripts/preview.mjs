@@ -19,7 +19,7 @@ const server = createServer(async (request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'no-referrer');
   response.setHeader('X-Frame-Options', 'DENY');
-  response.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
+  response.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://app.merryshipmas.com; connect-src 'self' https://app.merryshipmas.com; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const handler = routes.get(pathname);

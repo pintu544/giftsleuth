@@ -30,7 +30,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <meta property="og:image:alt" content="GiftSleuth Christmas gift finder, with a red and gold wrapped present" />
         <meta name="twitter:image" content={image} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script src="https://app.merryshipmas.com/u.js" data-project="giftsleuth-afd339" async />
+      </body>
     </html>
   );
 }
