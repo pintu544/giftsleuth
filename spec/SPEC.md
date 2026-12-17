@@ -16,6 +16,6 @@ Likes/dislikes + relationship + budget INR/USD → 3 picks, each: name, why it f
 ## Won't
 Login, payments, scraping stores, accounts, Secret Santa groups.
 ## Win proof
-Live day one, 1 short + posts (Pintu confirms), target 50+ real sessions, 10 shares before 19 Dec; submit 19 Dec evening IST.
+Live day one, 1 short + posts (the maintainer confirms), target 50+ real sessions, 10 shares before 19 Dec; submit 19 Dec evening IST.
 ## Acceptance
-Mobile+desktop, generation <10s, fallback works offline-key, share card renders, counts visible to Pintu only.
+Mobile+desktop, generation <10s, fallback works offline-key, share card renders, counts visible to the maintainer only.
